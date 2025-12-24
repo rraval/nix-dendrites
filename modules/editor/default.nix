@@ -15,9 +15,6 @@
       typescript-language-server
       # used by telescope-nvim
       ripgrep
-      # used by codecompanion
-      claude-code
-      claude-code-acp
     ];
 
     xdg.configFile."nvim/plugin".source = ./plugin;
