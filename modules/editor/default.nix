@@ -28,7 +28,7 @@
         camelcasemotion
         codecompanion-nvim
         coffee-script
-        copilot-lua
+        copilot-vim
         diffview-nvim
         firenvim
         flatten-nvim
