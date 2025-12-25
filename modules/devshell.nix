@@ -1,9 +1,12 @@
 {
-  flake.modules.homeManager.devshell = { pkgs, ... }: {
-    home.packages = with pkgs; [
-      devbox
-    ];
+  flake.modules.homeManager.devshell =
+    { pkgs, ... }:
+    {
+      home.packages = with pkgs; [
+        devbox
+        just
+      ];
 
-    programs.direnv.enable = true;
-  };
+      programs.direnv.enable = true;
+    };
 }

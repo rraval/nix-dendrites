@@ -1,0 +1,56 @@
+{
+  "lockfile_version": "1",
+  "packages": {
+    "github:NixOS/nixpkgs/nixpkgs-unstable": {
+      "last_modified": "2025-12-25T00:54:45Z",
+      "resolved": "github:NixOS/nixpkgs/b72f284b1be41575c3e36cd777a191c29a7adf6a?lastModified=1766624085"
+    },
+    "nixfmt-tree@latest": {
+      "last_modified": "2025-11-23T21:50:36Z",
+      "resolved": "github:NixOS/nixpkgs/ee09932cedcef15aaf476f9343d1dea2cb77e261#nixfmt-tree",
+      "source": "devbox-search",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/4pdanjfbyw1zq6q7wqpx70zhx7xba1kq-nixfmt-tree",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/4pdanjfbyw1zq6q7wqpx70zhx7xba1kq-nixfmt-tree"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/vdc7rjjsxqzvcd6sihdfvvb2gbqs38j5-nixfmt-tree",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/vdc7rjjsxqzvcd6sihdfvvb2gbqs38j5-nixfmt-tree"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/arqgs5qds36q2a746in39yasl346by4a-nixfmt-tree",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/arqgs5qds36q2a746in39yasl346by4a-nixfmt-tree"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/all94f90541hfw5rlr167x5j3lx01a4p-nixfmt-tree",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/all94f90541hfw5rlr167x5j3lx01a4p-nixfmt-tree"
+        }
+      }
+    }
+  }
+}

@@ -1,8 +1,10 @@
 {
-  flake.modules.homeManager.pass = { pkgs, ... }: {
-    programs.password-store = {
-      enable = true;
-      package = pkgs.pass.withExtensions (exts: [ exts.pass-otp ]);
+  flake.modules.homeManager.pass =
+    { pkgs, ... }:
+    {
+      programs.password-store = {
+        enable = true;
+        package = pkgs.pass.withExtensions (exts: [ exts.pass-otp ]);
+      };
     };
-  };
 }
