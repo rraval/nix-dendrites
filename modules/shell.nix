@@ -1,14 +1,13 @@
 {
   flake.modules.homeManager.shell =
-    { pkgs, ... }:
+    { pkgs, config, ... }:
     {
+      programs.fish.enable = true;
+
       programs.starship = {
         enable = true;
+        enableFishIntegration = true;
       };
-
-      xdg.configFile."fish/conf.d/50_starship.fish".text = ''
-        ${pkgs.starship}/bin/starship init fish | source
-      '';
 
       xdg.configFile."starship.toml".text = ''
         "$schema" = 'https://starship.rs/config-schema.json'
@@ -32,7 +31,7 @@
       '';
 
       xdg.configFile."kitty/kitty.conf".text = ''
-        shell fish
+        shell ${config.programs.fish.package}/bin/fish
 
         # Nightfox colors for Kitty
         ## name: nightfox
