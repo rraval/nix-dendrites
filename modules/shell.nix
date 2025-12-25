@@ -2,7 +2,13 @@
   flake.modules.homeManager.shell =
     { pkgs, config, ... }:
     {
-      programs.fish.enable = true;
+      programs.fish = {
+        enable = true;
+        interactiveShellInit = ''
+          set -x SHELL (status fish-path)
+        '';
+      };
+
       services.gpg-agent.enableFishIntegration = true;
 
       programs.starship = {
