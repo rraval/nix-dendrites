@@ -4,3 +4,7 @@ _default:
 # Format code
 fmt:
     devbox run treefmt
+
+# Apply to current host assuming standalone Home Manager
+hm:
+    cd ~/.config/home-manager && nix flake update && home-manager switch
