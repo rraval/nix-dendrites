@@ -3,6 +3,7 @@
     { pkgs, config, ... }:
     {
       programs.fish.enable = true;
+      services.gpg-agent.enableFishIntegration = true;
 
       programs.starship = {
         enable = true;
