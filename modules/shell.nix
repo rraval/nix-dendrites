@@ -8,6 +8,27 @@
       ${pkgs.starship}/bin/starship init fish | source
     '';
 
+    xdg.configFile."starship.toml".text = ''
+      "$schema" = 'https://starship.rs/config-schema.json'
+
+      palette = "nightfox"
+
+      # https://github.com/EdenEast/nightfox.nvim/blob/main/extra/nightfox/starship.toml
+      [palettes.nightfox]
+      red = "#c94f6d"
+      green = "#81b29a"
+      purple = "#9d79d6"
+      yellow = "#dbc074"
+      os_bg = "#71839b"
+      os_fg = "#131a24"
+      dir_bg = "#81b29a"
+      dir_fg = "#192330"
+      git_bg = "#dbc074"
+      git_fg = "#212e3f"
+      lang_bg = "#719cd6"
+      lang_fg = "#29394f"
+    '';
+
     xdg.configFile."kitty/kitty.conf".text = ''
       shell fish
 
