@@ -1,0 +1,9 @@
+{
+  flake.modules.homeManager.devshell = { pkgs, ... }: {
+    home.packages = with pkgs; [
+      devbox
+    ];
+
+    programs.direnv.enable = true;
+  };
+}
