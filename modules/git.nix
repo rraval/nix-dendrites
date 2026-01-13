@@ -5,6 +5,7 @@
       home.packages = with pkgs; [
         delta
         difftastic
+        gh
         git-absorb
       ];
 
