@@ -15,6 +15,11 @@
           user.name = "Ronuk Raval";
           user.email = "ronuk.raval@gmail.com";
 
+          # perf
+          core.fsmonitor = true;
+          core.untrackedCache = true;
+          feature.manyFiles = true;
+
           apply.whitespace = "fix";
           branch.autoSetupMerge = "simple";
           branch.sort = "-committerdate";
@@ -23,8 +28,6 @@
           color.status = "auto";
           column.ui = "auto";
           commit.cleanup = "scissors";
-          core.fsmonitor = true;
-          core.untrackedCache = true;
           core.whitespace = "trailing-space,space-before-tab";
           diff.algorithm = "histogram";
           diff.colorMoved = "plain";
