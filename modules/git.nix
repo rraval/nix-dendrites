@@ -7,6 +7,7 @@
         difftastic
         gh
         git-absorb
+        git-nomad
       ];
 
       programs.git = {
