@@ -1,12 +1,6 @@
-vim.lsp.config("basedpyright", {
+vim.lsp.config("ty", {
   settings = {
-    basedpyright = {
-      analysis = {
-        diagnosticSeverityOverrides = {
-          reportUnannotatedClassAttribute = false,
-          reportAny = false,
-        },
-      }
+    ty = {
     }
   },
 })
@@ -42,7 +36,7 @@ vim.lsp.config("lua_ls", {
 })
 
 vim.lsp.enable("harper_ls")
-vim.lsp.enable("basedpyright")
+vim.lsp.enable("ty")
 vim.lsp.enable("ruff")
 vim.lsp.enable("rust_analyzer")
 vim.lsp.enable("lua_ls")

@@ -9,11 +9,11 @@
 
       home.packages = with pkgs; [
         # used by nvim-lspconfig
-        basedpyright
         harper
         lua-language-server
         ruff
         rustup
+        ty
         typescript-language-server
         # used by telescope-nvim
         ripgrep
@@ -29,12 +29,10 @@
           blink-cmp
           camelcasemotion
           codecompanion-nvim
-          coffee-script
           copilot-vim
           diffview-nvim
           firenvim
           flatten-nvim
-          fugitive
           grug-far-nvim
           leap-nvim
           marks-nvim
@@ -50,7 +48,9 @@
           trouble-nvim
           typescript-vim
           vim-asterisk
+          vim-coffee-script
           vim-eunuch
+          vim-fugitive
           vim-lastplace
           vim-ledger
           vim-matchup
