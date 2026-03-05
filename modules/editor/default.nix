@@ -164,7 +164,7 @@
           " buffers for `G diff` are important!
           autocmd User FugitivePager setlocal bufhidden= buflisted
         '';
-        extraLuaConfig = ''
+        initLua = ''
           require("marks").setup()
           require("oil").setup()
           require("trouble").setup()
