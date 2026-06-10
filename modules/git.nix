@@ -58,7 +58,7 @@
             com = "commit";
             mcom = "merge --no-ff";
             acom = "commit --allow-empty --amend";
-            sep = "commit --allow-empty -m ------";
+            sep = "!f() { git commit --allow-empty -m \"------ \${1:-}\"; }; f";
 
             st = "status -sb";
             cached = "diff --cached";
