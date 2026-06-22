@@ -91,5 +91,10 @@
         color16 #f4a261
         color17 #d67ad2
       '';
+
+      xdg.configFile."kitty/quick-access-terminal.conf".text = ''
+        lines 50
+        background_opacity 0.95
+      '';
     };
 }
