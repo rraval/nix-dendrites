@@ -6,6 +6,7 @@
         delta
         difftastic
         gh
+        gh-stack
         git-absorb
         git-nomad
       ];
