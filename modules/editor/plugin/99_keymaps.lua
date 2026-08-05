@@ -86,9 +86,17 @@ vim.api.nvim_set_keymap('n', '<Leader><Leader>', "", {
   desc = "Toggle Scratch Buffer",
 })
 
--- <Leader>r/<Leader>R would be the mnemonic pair, but they are taken by buffers
-vim.keymap.set("n", "<Leader>v", "<cmd>Review<cr>", { desc = "Review staged & unstaged changes" })
-vim.keymap.set("n", "<Leader>V", "<cmd>Review commits<cr>", { desc = "Review commits" })
+-- Review comments (see plugin/50_postilla.lua). <Leader>r/<Leader>c would be the
+-- mnemonic prefixes, but they are taken by buffers and the clipboard, so the
+-- family is <Leader>v with the two ways to end a review -- copy them out, or
+-- append them to this buffer -- next to the one that adds them. In a fugitive
+-- buffer <Leader>vc jumps to the working tree line first, see
+-- after_plugins/fugitive.lua.
+vim.keymap.set("n", "<Leader>vv", "<cmd>ReviewCopy<cr>", { desc = "Copy review comments and clear" })
+vim.keymap.set("n", "<Leader>vc", "<cmd>ReviewComment<cr>", { desc = "Comment on line under cursor" })
+vim.keymap.set("n", "<Leader>va", "<cmd>ReviewInsert<cr>", { desc = "Append review comments to buffer and clear" })
+vim.keymap.set("n", "<Leader>vs", "<cmd>PostillaList<cr>", { desc = "Show review comments" })
+vim.keymap.set("n", "<Leader>vd", "<cmd>PostillaAbort<cr>", { desc = "Discard review comments" })
 
 vim.api.nvim_set_keymap('n', '<Leader>x', "<cmd>Trouble diagnostics toggle<cr>", {
   noremap = true,

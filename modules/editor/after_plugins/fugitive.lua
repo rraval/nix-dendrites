@@ -3,6 +3,7 @@
 -- In the status window and in `G diff` views, <CR> opens the file under the
 -- cursor in a split and <S-CR> in a tab, positioned on the line the cursor is
 -- on. gf/gF do the same, overriding the global maps from 99_keymaps.lua.
+-- <Leader>vc goes one step further and leaves a review comment there.
 --
 -- Inside a diff of uncommitted work every line resolves to the working tree,
 -- including context lines and deletions, so review always lands somewhere
@@ -166,33 +167,73 @@ local function workTreePosition()
   return { path = path, lnum = math.max(lnum, 1) }
 end
 
+local function jump(splitCmd, position)
+  vim.cmd(string.format("%s +%d %s", splitCmd, position.lnum, vim.fn.fnameescape(position.path)))
+  vim.cmd("normal! zv")
+end
+
+-- `mode` is nvim_feedkeys'; "x" on top of "m" drains the typeahead before
+-- returning, which anything that has to run after the file is open needs.
+local function feedFugitive(fugitiveKey, mode)
+  vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(fugitiveKey, true, false, true), mode, false)
+end
+
 local function open(splitCmd, fugitiveKey)
   -- The status window resolves every case correctly on its own, including
   -- context lines inside an inline diff expanded with `=`.
   if vim.bo.filetype == "git" then
     local position = workTreePosition()
     if position ~= nil then
-      vim.cmd(string.format("%s +%d %s", splitCmd, position.lnum, vim.fn.fnameescape(position.path)))
-      vim.cmd("normal! zv")
+      jump(splitCmd, position)
       return
     end
   end
 
-  vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(fugitiveKey, true, false, true), "m", false)
+  feedFugitive(fugitiveKey, "m")
+end
+
+-- Add a review comment (see plugin/50_postilla.lua) for the line under the
+-- cursor. postilla anchors a comment to the buffer the cursor is in, and a diff is
+-- not the file, so open the real line first and comment from there.
+--
+-- Unlike <CR> this refuses rather than guesses: in a `G log -p` or `G show` the
+-- new side is a commit's blob, whose line numbers say nothing about where that
+-- code lives now, and a comment pointing at the wrong line is worse than no
+-- comment. Comment on uncommitted work -- `G diff`, `G diff --cached`, or the
+-- status window -- and review history by other means.
+local function comment(splitCmd, fugitiveKey)
+  if vim.bo.filetype == "git" then
+    local position = workTreePosition()
+    if position == nil then
+      vim.notify("Can only comment on uncommitted changes", vim.log.levels.WARN)
+      return
+    end
+
+    jump(splitCmd, position)
+  else
+    -- The status window opens whatever the cursor was sitting on, and that is not
+    -- always a file: a section header opens nothing and leaves us where we are,
+    -- and the `Head:` line opens the commit. :ReviewComment turns both down,
+    -- since a fugitive:// URL is not a path anything downstream can act on.
+    feedFugitive(fugitiveKey, "mx")
+  end
+
+  vim.cmd("ReviewComment")
 end
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "git", "fugitive" },
   callback = function(ev)
-    local function map(lhs, splitCmd, fugitiveKey, desc)
+    local function map(lhs, action, splitCmd, fugitiveKey, desc)
       vim.keymap.set("n", lhs, function()
-        open(splitCmd, fugitiveKey)
+        action(splitCmd, fugitiveKey)
       end, { buffer = ev.buf, desc = desc })
     end
 
-    map("<CR>", "split", "<Plug>fugitive:o", "Open file under cursor in split")
-    map("gf", "split", "<Plug>fugitive:o", "Open file under cursor in split")
-    map("<S-CR>", "tabedit", "<Plug>fugitive:O", "Open file under cursor in tab")
-    map("gF", "tabedit", "<Plug>fugitive:O", "Open file under cursor in tab")
+    map("<CR>", open, "split", "<Plug>fugitive:o", "Open file under cursor in split")
+    map("gf", open, "split", "<Plug>fugitive:o", "Open file under cursor in split")
+    map("<S-CR>", open, "tabedit", "<Plug>fugitive:O", "Open file under cursor in tab")
+    map("gF", open, "tabedit", "<Plug>fugitive:O", "Open file under cursor in tab")
+    map("<Leader>vc", comment, "split", "<Plug>fugitive:o", "Comment on line under cursor")
   end,
 })
