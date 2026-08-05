@@ -1,6 +1,25 @@
 {
   flake.modules.homeManager.editor =
     { pkgs, ... }:
+    let
+      # review.nvim v1.9.1 (2026-03) predates codediff 2.53, which changed
+      # lifecycle.get_paths() to hand back Path objects instead of plain strings.
+      # review.nvim feeds those straight into vim.filetype.match() and throws in
+      # on_session_created, which then silently skips applying readonly mode and
+      # setting up comment mark rendering. Pin codediff to the release
+      # review.nvim was actually written against. Revisit if review.nvim ever
+      # gets another commit; it has been untouched since 2026-03-16.
+      codediff-pinned = pkgs.vimPlugins.codediff-nvim.overrideAttrs (_: {
+        name = "vimplugin-codediff.nvim-2.43.10";
+        version = "2.43.10";
+        src = pkgs.fetchFromGitHub {
+          owner = "esmuellert";
+          repo = "codediff.nvim";
+          rev = "refs/tags/v2.43.10";
+          hash = "sha256-iiDf5rbRHJePlv8kBtAID8qVGNBCKi1iipQ9nmMXI18=";
+        };
+      });
+    in
     {
       home.sessionVariables = {
         EDITOR = "nvim";
@@ -29,6 +48,7 @@
           blink-cmp
           camelcasemotion
           codecompanion-nvim
+          codediff-pinned
           copilot-vim
           diffview-nvim
           firenvim
@@ -37,6 +57,7 @@
           leap-nvim
           marks-nvim
           nightfox-nvim
+          nui-nvim
           nvim-bqf
           nvim-lspconfig
           oil-nvim
@@ -76,6 +97,23 @@
               rev = "86926cbf7554d69d40d2a5c3cf576063814a42d5";
               hash = "sha256-L+vG4wj2O1VaiHhhjBAi26nglW0WnPSTk8FihkK8cn0=";
             };
+          })
+
+          # not in nixpkgs; rev is the v1.9.1 tag
+          (pkgs.vimUtils.buildVimPlugin {
+            name = "review.nvim";
+            src = pkgs.fetchFromGitHub {
+              owner = "georgeguimaraes";
+              repo = "review.nvim";
+              rev = "8e4bc16c8f430208bb0361a3957d487bc458576d";
+              hash = "sha256-/iP4ALu1oGamZe34FvP32qrzmg6wCsa5mmDaVUhIt0c=";
+            };
+            # review.picker requires nui.popup at the top level, so without these
+            # the nixpkgs require check fails
+            dependencies = [
+              nui-nvim
+              codediff-pinned
+            ];
           })
 
           (nvim-treesitter.withPlugins (

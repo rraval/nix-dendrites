@@ -40,6 +40,13 @@
       xdg.configFile."kitty/kitty.conf".text = ''
         shell ${config.programs.fish.package}/bin/fish
 
+        # The kitty keyboard protocol exempts enter/tab/backspace from its
+        # disambiguation, so shift+enter is otherwise byte identical to a plain
+        # enter. Emit the CSI-u forms explicitly; neovim parses these as
+        # <S-CR> / <C-CR>.
+        map shift+enter send_text all \x1b[13;2u
+        map ctrl+enter send_text all \x1b[13;5u
+
         # Nightfox colors for Kitty
         ## name: nightfox
         ## upstream: https://github.com/edeneast/nightfox.nvim/raw/main/extra/nightfox/kitty.conf

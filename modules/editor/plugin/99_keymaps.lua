@@ -86,6 +86,10 @@ vim.api.nvim_set_keymap('n', '<Leader><Leader>', "", {
   desc = "Toggle Scratch Buffer",
 })
 
+-- <Leader>r/<Leader>R would be the mnemonic pair, but they are taken by buffers
+vim.keymap.set("n", "<Leader>v", "<cmd>Review<cr>", { desc = "Review staged & unstaged changes" })
+vim.keymap.set("n", "<Leader>V", "<cmd>Review commits<cr>", { desc = "Review commits" })
+
 vim.api.nvim_set_keymap('n', '<Leader>x', "<cmd>Trouble diagnostics toggle<cr>", {
   noremap = true,
   desc = "Diagnostics (Trouble)",
