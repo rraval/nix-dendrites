@@ -3,7 +3,8 @@
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
-        jupyter
+        # tests fail
+        # jupyter
         python313Packages.markitdown
         visidata
       ];
