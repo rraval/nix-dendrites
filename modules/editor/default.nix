@@ -19,6 +19,7 @@
         ripgrep
       ];
 
+      xdg.configFile."nvim/lua".source = ./lua;
       xdg.configFile."nvim/plugin".source = ./plugin;
       xdg.configFile."nvim/after/plugin/fugitive.lua".source = ./after_plugins/fugitive.lua;
 
@@ -75,18 +76,6 @@
               repo = "codecompanion-spinners.nvim";
               rev = "86926cbf7554d69d40d2a5c3cf576063814a42d5";
               hash = "sha256-L+vG4wj2O1VaiHhhjBAi26nglW0WnPSTk8FihkK8cn0=";
-            };
-          })
-
-          # not in nixpkgs; rev is main as of 2026-07-28, which is v0.2.0 -- the
-          # tag was never pushed, the newest one is still v0.1.4
-          (pkgs.vimUtils.buildVimPlugin {
-            name = "postilla.nvim";
-            src = pkgs.fetchFromGitHub {
-              owner = "eltonsst";
-              repo = "postilla.nvim";
-              rev = "6a622cf7a68116164544d85f068b0bbad4b0b54d";
-              hash = "sha256-7eb66cmxJz478PFIV7yVXnSL1F2P0Q6HcYdugY/CDUs=";
             };
           })
 

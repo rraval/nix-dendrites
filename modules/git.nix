@@ -33,9 +33,10 @@
           core.whitespace = "trailing-space,space-before-tab";
           diff.algorithm = "histogram";
           diff.colorMoved = "plain";
-          # load bearing: labels the new side of `git diff` `w/`, which is how
-          # fugitive knows to jump into the working tree rather than the index
-          # blob (see modules/editor/after_plugins/fugitive.lua)
+          # load bearing: labels the new side of `git diff` `w/` and of
+          # `git diff --cached` `i/`, which is how <CR> in a diff knows to jump
+          # into the working tree rather than to an index blob
+          # (see modules/editor/after_plugins/fugitive.lua)
           diff.mnemonicPrefix = true;
           diff.renames = true;
           fetch.all = true;
