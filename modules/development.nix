@@ -7,6 +7,9 @@
         devbox
         fnm
         just
+        kubernetes-helm
+        kubelogin
+        kubectl
       ];
 
       programs.direnv.enable = true;
