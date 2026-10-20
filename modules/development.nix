@@ -7,9 +7,11 @@
         devbox
         fnm
         just
-        kubernetes-helm
-        kubelogin
         kubectl
+        kubelogin
+        kubernetes-helm
+        uv
+        wrangler
       ];
 
       programs.direnv.enable = true;
