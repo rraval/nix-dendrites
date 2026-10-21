@@ -30,7 +30,6 @@
           blink-cmp
           camelcasemotion
           codecompanion-nvim
-          copilot-vim
           diffview-nvim
           firenvim
           flatten-nvim
