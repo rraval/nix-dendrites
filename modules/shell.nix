@@ -6,12 +6,25 @@
         enable = true;
         interactiveShellInit = ''
           set -x SHELL (status fish-path)
+
+          function m --description 'Make a directory and cd into it'
+            mkdir -p -- $argv[1] && z $argv[1]
+          end
+
+          function w --description 'Start a new work project'
+            m ~/w/$(date +'%m%d')_$argv[1]
+          end
         '';
       };
 
       services.gpg-agent.enableFishIntegration = true;
 
       programs.starship = {
+        enable = true;
+        enableFishIntegration = true;
+      };
+
+      programs.zoxide = {
         enable = true;
         enableFishIntegration = true;
       };
