@@ -66,6 +66,8 @@
       xdg.configFile."kitty/kitty.conf".text = ''
         shell ${config.programs.fish.package}/bin/fish
 
+        map kitty_mod+enter new_window_with_cwd
+
         # The kitty keyboard protocol exempts enter/tab/backspace from its
         # disambiguation, so shift+enter is otherwise byte identical to a plain
         # enter. Emit the CSI-u forms explicitly; neovim parses these as
