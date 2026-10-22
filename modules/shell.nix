@@ -66,6 +66,7 @@
       xdg.configFile."kitty/kitty.conf".text = ''
         shell ${config.programs.fish.package}/bin/fish
 
+        macos_option_as_alt yes
         map kitty_mod+enter new_window_with_cwd
 
         # The kitty keyboard protocol exempts enter/tab/backspace from its
