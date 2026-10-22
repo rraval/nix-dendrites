@@ -14,6 +14,19 @@
           function w --description 'Start a new work project'
             m ~/w/$(date +'%m%d')_$argv[1]
           end
+
+          function rmd --description 'Remove current working directory'
+            set -l dir $(pwd)
+            cd ..
+
+            read -l -p "echo -n 'Delete $dir [y/N]: '" confirm
+            switch $confirm
+              case Y y
+                rm -rf -- "$dir"
+              case '*'
+                echo "Aborted."
+            end
+          end
         '';
       };
 
