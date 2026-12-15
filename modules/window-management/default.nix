@@ -3,7 +3,7 @@
     { pkgs, ... }:
     {
       xdg.configFile."aerospace/aerospace.toml" = {
-        enable = pkgs.stdenv.isDarwin;
+        enable = pkgs.stdenv.hostPlatform.isDarwin;
         source = ./aerospace.toml;
       };
     };

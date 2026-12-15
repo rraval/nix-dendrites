@@ -25,6 +25,8 @@
 
       programs.neovim = {
         enable = true;
+        withPython3 = false;
+        withRuby = false;
         plugins = with pkgs.vimPlugins; [
           actions-preview-nvim
           blink-cmp
