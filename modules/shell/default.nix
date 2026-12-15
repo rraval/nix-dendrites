@@ -6,28 +6,13 @@
         enable = true;
         interactiveShellInit = ''
           set -x SHELL (status fish-path)
-
-          function m --description 'Make a directory and cd into it'
-            mkdir -p -- $argv[1] && z $argv[1]
-          end
-
-          function w --description 'Start a new work project'
-            m ~/w/$(date +'%m%d')_$argv[1]
-          end
-
-          function rmd --description 'Remove current working directory'
-            set -l dir $(pwd)
-            cd ..
-
-            read -l -p "echo -n 'Delete $dir [y/N]: '" confirm
-            switch $confirm
-              case Y y
-                rm -rf -- "$dir"
-              case '*'
-                echo "Aborted."
-            end
-          end
         '';
+      };
+
+      # Autoloaded by fish. To iterate, edit and `source` a file directly.
+      xdg.configFile."fish/functions" = {
+        source = ./functions;
+        recursive = true;
       };
 
       services.gpg-agent.enableFishIntegration = true;
