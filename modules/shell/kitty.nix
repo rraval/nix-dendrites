@@ -1,7 +1,15 @@
 {
   flake.modules.homeManager.shell =
-    { config, ... }:
     {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    {
+      # On macOS the app is installed outside of Nix.
+      home.packages = lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.kitty;
+
       xdg.configFile."kitty/kitty.conf".text = ''
         shell ${config.programs.fish.package}/bin/fish
 
@@ -69,6 +77,21 @@
         # extended colors
         color16 #f4a261
         color17 #d67ad2
+      ''
+      + lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
+
+        # Carried over from the wezterm config this replaced on Linux
+        font_size 10.0
+        enable_audio_bell no
+        update_check_interval 0
+        focus_follows_mouse yes
+        scrollback_lines 10000
+        copy_on_select yes
+        map shift+up scroll_to_prompt -1
+        map shift+down scroll_to_prompt 1
+        # Plain click only selects, ctrl+click opens links
+        mouse_map left click ungrabbed mouse_handle_click selection prompt
+        mouse_map ctrl+left click ungrabbed mouse_handle_click link
       '';
 
       xdg.configFile."kitty/quick-access-terminal.conf".text = ''

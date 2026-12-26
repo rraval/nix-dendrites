@@ -1,11 +1,44 @@
 {
-  flake.modules.homeManager.shell =
+  flake.modules.nixos.shell =
     { pkgs, ... }:
     {
+      programs.fish.enable = true;
+
+      environment = {
+        shells = [ pkgs.fish ];
+
+        # Automatically load fish direnv hook
+        # https://github.com/nix-community/home-manager/pull/2408#issuecomment-951079054
+        pathsToLink = [ "/share/fish" ];
+      };
+    };
+
+  flake.modules.homeManager.shell =
+    { lib, pkgs, ... }:
+    {
+      home.packages =
+        with pkgs;
+        [
+          htop
+          pv
+          tmux
+          unzip
+        ]
+        ++ lib.optionals stdenv.hostPlatform.isLinux [
+          iotop
+          usbutils
+        ];
+
       programs.fish = {
         enable = true;
         interactiveShellInit = ''
           set -x SHELL (status fish-path)
+          set -x TIME '\n\n%U user, %S system, %E elapsed, %P CPU (%X text, %D data, %M max)k\n%I inputs, %O outputs (%F major, %R minor) pagefaults, %W swaps'
+
+          bind ctrl-g 'cdup; commandline -f repaint'
+          bind ctrl-h 'echo; cdh; commandline -f repaint'
+          bind ctrl-j 'nextd; commandline -f repaint'
+          bind ctrl-k 'prevd; commandline -f repaint'
         '';
       };
 
@@ -18,6 +51,11 @@
       services.gpg-agent.enableFishIntegration = true;
 
       programs.starship = {
+        enable = true;
+        enableFishIntegration = true;
+      };
+
+      programs.fzf = {
         enable = true;
         enableFishIntegration = true;
       };

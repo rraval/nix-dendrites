@@ -1,22 +1,40 @@
 {
   flake.modules.homeManager.git =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
+      assertions = [
+        {
+          assertion =
+            let
+              user = config.programs.git.settings.user or { };
+            in
+            user ? name && user ? email;
+          message = ''
+            The dendrites git module needs an identity from the host. Set:
+
+              programs.git.settings.user = {
+                name = "<full name>";
+                email = "<email>";
+              };
+          '';
+        }
+      ];
+
       home.packages = with pkgs; [
         delta
         difftastic
         gh
+        gh-markdown-preview
+        gh-poi
         gh-stack
         git-absorb
         git-nomad
+        tig
       ];
 
       programs.git = {
         enable = true;
         settings = {
-          user.name = "Ronuk Raval";
-          user.email = "ronuk.raval@gmail.com";
-
           # perf
           core.fsmonitor = true;
           core.untrackedCache = true;

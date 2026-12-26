@@ -1,4 +1,16 @@
 {
+  flake.modules.nixos.editor =
+    { pkgs, ... }:
+    {
+      environment = {
+        systemPackages = [ pkgs.neovim ];
+        variables = {
+          EDITOR = "nvim";
+          VISUAL = "nvim";
+        };
+      };
+    };
+
   flake.modules.homeManager.editor =
     { pkgs, ... }:
     {

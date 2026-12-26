@@ -1,8 +1,9 @@
 {
-  flake.modules.homeManager.data-manipulation =
+  flake.modules.homeManager.database =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
+        pgformatter
         postgresql
       ];
     };

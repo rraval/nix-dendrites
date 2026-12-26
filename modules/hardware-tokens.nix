@@ -1,7 +1,24 @@
 {
+  flake.modules.nixos.hardware-tokens = {
+    services.pcscd.enable = true;
+  };
+
   flake.modules.homeManager.hardware-tokens =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
+      assertions = [
+        {
+          assertion = config.services.gpg-agent.pinentry.package != null;
+          message = ''
+            The dendrites hardware-tokens module needs a pinentry program, otherwise
+            gpg-agent cannot ask for PINs. Import the dendrites pass module, which
+            picks one, or set:
+
+              services.gpg-agent.pinentry.package = pkgs.<pinentry package>;
+          '';
+        }
+      ];
+
       home.packages = with pkgs; [
         yubikey-manager
       ];
@@ -18,6 +35,8 @@
         scdaemonSettings.disable-ccid = true;
       };
 
+      # The pass module picks the pinentry. Only one module can, since Nix rejects
+      # a package that is defined twice.
       services.gpg-agent =
         let
           hour_in_seconds = 60 * 60;
