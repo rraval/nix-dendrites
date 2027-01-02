@@ -184,6 +184,13 @@
           require("trouble").setup()
           require("substitute").setup()
           require("grug-far").setup()
+
+          -- modelines are a hard to secure feature, disable entirely
+          -- via: https://news.ycombinator.com/item?id=51154189
+          -- context: https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh
+          vim.opt.modeline = false
+          vim.opt.tags = {}
+          vim.g.editorconfig = false
         '';
       };
     };
